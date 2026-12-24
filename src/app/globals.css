@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #050505;
+  --bg-carbon: #0a0a0a;
+  --bg-graphite: #171717;
+  --border-steel: #353535;
+  --text-silver: #a7a7a7;
+  --text-ivory: #eae8e3;
+  --accent-midnight: #141a31;
+  --accent-violet: #3a2b4c;
+  --accent-amber: #d99b52;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--bg-obsidian);
+  --color-carbon: var(--bg-carbon);
+  --color-graphite: var(--bg-graphite);
+  --color-steel: var(--border-steel);
+  --color-silver: var(--text-silver);
+  --color-ivory: var(--text-ivory);
+  --color-midnight: var(--accent-midnight);
+  --color-violet: var(--accent-violet);
+  --color-amber: var(--accent-amber);
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: #050505;
+  color: #eae8e3;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050505;
+  color: #eae8e3;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #eae8e3;
+  color: #050505;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #171717;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a7a7a7;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.text-stroke-ivory {
+  color: #050505;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 1.8px rgba(234, 232, 227, 0.36);
+  transition: -webkit-text-stroke-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-stroke-ivory:hover {
+  -webkit-text-stroke-color: rgba(234, 232, 227, 0.85);
+}
+
+.chrome-gradient-text {
+  background: linear-gradient(
+    180deg,
+    #eae8e3 0%,
+    #a7a7a7 52%,
+    #353535 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mask-vignette-soft {
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 84% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 84% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 100%
+  );
+}
+
+@keyframes pulseSlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(4px);
+  }
+}
+
+.animate-scroll-cue {
+  animation: pulseSlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-emblem-slow {
+  animation: orbitSlow 22s linear infinite;
+}
+
+@keyframes characterFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes characterSway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.9deg) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes catTwitch {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  90% {
+    transform: rotate(-2.2deg) scale(1.02);
+  }
+  94% {
+    transform: rotate(1.8deg) scale(1.01);
+  }
+}
+
+@keyframes eyeBlink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(0);
+  }
+  46%,
+  94% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-character-float {
+  animation: characterFloat 5.6s ease-in-out infinite;
+}
+
+.animate-character-sway {
+  animation: characterSway 6.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-cat-twitch {
+  animation: catTwitch 6.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-eye-blink {
+  animation: eyeBlink 5.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-cue,
+  .animate-emblem-slow,
+  .animate-character-float,
+  .animate-character-sway,
+  .animate-cat-twitch,
+  .animate-eye-blink {
+    animation: none;
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "browsers": {
+    "chrome.exe": {
+      "displayName": "Google Chrome",
+      "userDataRelativePaths": [
+        "Google/Chrome/User Data"
+      ]
+    },
+    "msedge.exe": {
+      "displayName": "Microsoft Edge",
+      "userDataRelativePaths": [
+        "Microsoft/Edge/User Data"
+      ]
+    }
+  },
+  "probeTimeoutMs": 1500,
+  "playwrightConnectTimeoutMs": 5000,
+  "powershellTimeoutMs": 10000
+}

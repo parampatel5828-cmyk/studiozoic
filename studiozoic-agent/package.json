@@ -1,0 +1,21 @@
+{
+  "name": "studiozoic-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Studiozoic Autonomous Browser Agent — Phase 1: browser discovery and connection",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "discover": "node src/cli/discover.mjs",
+    "validate": "node src/cli/validate.mjs",
+    "session-test": "node scripts/test-session-manager.mjs",
+    "tabs": "node src/cli/tabs.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke:isolated": "node scripts/smoke-isolated-browser.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
