@@ -1,49 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { CHARACTER_DIALOGUES } from "@/data/characters";
 import { StudioEmblem } from "./StudioEmblem";
-import {
-  CharacterSceneFrame,
-  DirectorFigure,
-  DisruptorCat,
-} from "@/components/characters/StudioCharacters";
 
 export function Footer() {
   return (
     <footer className="border-t border-[#171717] bg-[#050505] pt-20 pb-12">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        {/* Closing Character Composition Banner */}
-        <div className="mb-14 grid grid-cols-1 items-center gap-8 border border-[#171717] bg-[radial-gradient(ellipse_at_top_right,rgba(58,43,76,0.28),rgba(10,10,10,0.96)_60%)] p-6 md:grid-cols-12 md:p-10">
-          <div className="md:col-span-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#D99B52]">
-              THE DIRECTOR × THE DISRUPTOR
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3.4rem)] font-extrabold leading-[0.96] tracking-tight text-[#EAE8E3] uppercase">
-              {CHARACTER_DIALOGUES.footerLine}
-            </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#A7A7A7]">
-              Two contrasting minds behind every frame—balancing midnight
-              creative precision with untamed experimentation.
-            </p>
-          </div>
-
-          <div className="flex items-end justify-center gap-6 md:col-span-5 md:justify-end">
-            <div className="flex items-end gap-2">
-              <DirectorFigure height={164} interactive={false} />
-              <DisruptorCat variant="sitting" size={68} interactive={false} />
-            </div>
-            <div className="hidden sm:block w-32 overflow-hidden border border-[#3A2B4C]/70 bg-[#050505]">
-              <CharacterSceneFrame
-                src="/characters/scene-fridge.jpg"
-                alt="The Director and The Disruptor together in midnight-blue light"
-                aspectClass="aspect-[4/5]"
-                vignette={false}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Wordmark, Statement & Animated Chrome Emblem */}
         <div className="flex flex-col justify-between gap-10 border-b border-[#171717] pb-14 lg:flex-row lg:items-end">
           <div className="flex items-start gap-6">
             <div className="hidden sm:flex h-16 w-16 shrink-0 items-center justify-center border border-[#171717] bg-[#0A0A0A]">
@@ -124,7 +86,6 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Bottom Copyright Row */}
         <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7A7A7]/70">
             {siteConfig.copyright}

@@ -5,9 +5,6 @@ export const STUDIO_COLORS = {
   steel: "#353535",
   silver: "#A7A7A7",
   ivory: "#EAE8E3",
-  midnight: "#141A31",
-  violet: "#3A2B4C",
-  amber: "#D99B52",
 } as const;
 
 export const STUDIO_MOTION = {

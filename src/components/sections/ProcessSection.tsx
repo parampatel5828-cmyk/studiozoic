@@ -5,12 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROCESS_STEPS } from "@/data/studio";
-import { CHARACTER_DIALOGUES } from "@/data/characters";
 import { useCanRender3D } from "@/lib/webgl";
-import {
-  DirectorFigure,
-  DisruptorCat,
-} from "@/components/characters/StudioCharacters";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,21 +112,6 @@ export function ProcessSection() {
                 ) : (
                   <ProcessTimelineFallback activeStep={activeStep} />
                 )}
-
-                <div className="pointer-events-none absolute inset-x-5 top-4 flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#D99B52]">
-                    {CHARACTER_DIALOGUES.processNotes[activeStep]}
-                  </span>
-                  {activeStep === 4 ? (
-                    <DisruptorCat
-                      variant="sitting"
-                      size={52}
-                      interactive={false}
-                    />
-                  ) : (
-                    <DirectorFigure height={54} interactive={false} />
-                  )}
-                </div>
 
                 <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7A7A7]">
                   <span>

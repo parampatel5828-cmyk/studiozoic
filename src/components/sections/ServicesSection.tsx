@@ -6,10 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/studio";
 import { useCanRender3D } from "@/lib/webgl";
-import {
-  DirectorFigure,
-  DisruptorCat,
-} from "@/components/characters/StudioCharacters";
 
 function ServiceStageFallback({ mode }: { mode: ServiceItem["mode"] }) {
   return (
@@ -75,31 +71,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <span className="text-stroke-ivory">VISUAL CULTURE.</span>
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-3 border border-[#141A31] bg-[#0A0A0A] px-3.5 py-2">
-              <DirectorFigure height={64} interactive={false} />
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#EAE8E3]">
-                  THE DIRECTOR
-                </p>
-                <p className="text-[11px] text-[#A7A7A7]">
-                  Precision &amp; Production
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 border border-[#3A2B4C] bg-[#0A0A0A] px-3.5 py-2">
-              <DisruptorCat variant="sitting" size={48} interactive={false} />
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#D99B52]">
-                  THE DISRUPTOR
-                </p>
-                <p className="text-[11px] text-[#A7A7A7]">
-                  Chaos &amp; Experimentation
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#A7A7A7]">
+            Four specialized production universes. Select or hover any
+            discipline to inspect its 3D form language and production scope.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
@@ -123,9 +98,6 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
                 <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between border-t border-[#171717] pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#EAE8E3]/80">
                   <span>{activeService.telemetry}</span>
-                  <span className="text-[#D99B52]">
-                    {activeIndex < 2 ? "LEAD // DIRECTOR" : "LEAD // DISRUPTOR"}
-                  </span>
                 </div>
               </div>
             </div>

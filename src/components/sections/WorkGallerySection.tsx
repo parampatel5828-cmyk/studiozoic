@@ -9,7 +9,6 @@ import { ArrowUpRight } from "lucide-react";
 import { WORK_PROJECTS, type WorkItem } from "@/data/studio";
 import { usePrefersReducedMotion } from "@/lib/webgl";
 import { WorkCaseStudyView } from "@/components/work/WorkCaseStudyView";
-import { DisruptorCat } from "@/components/characters/StudioCharacters";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,28 +89,14 @@ export function WorkGallerySection({ onInquireWork }: WorkGallerySectionProps) {
             </h2>
           </div>
 
-          <div className="flex flex-col items-start gap-4 md:items-end">
-            <div className="flex items-center gap-3 border border-[#3A2B4C]/60 bg-[#0A0A0A] px-3.5 py-2">
-              <DisruptorCat variant="perched" size={74} interactive={false} />
-              <div className="text-left">
-                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#D99B52]">
-                  GUIDE // THE DISRUPTOR
-                </p>
-                <p className="text-xs text-[#A7A7A7]">
-                  Hover a study to disturb the frame.
-                </p>
-              </div>
-            </div>
-
-            <div className="max-w-md space-y-1.5 md:text-right">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#EAE8E3]">
-                ALL ARCHIVES BELOW ARE SPECULATIVE CONCEPTS
-              </p>
-              <p className="text-sm leading-relaxed text-[#A7A7A7]">
-                Uncommissioned creative directions exploring scent, wearable
-                architecture, liquid formulation, and spatial product cinema.
-              </p>
-            </div>
+          <div className="max-w-md space-y-2 md:text-right">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#EAE8E3]">
+              ALL ARCHIVES BELOW ARE SPECULATIVE CONCEPTS
+            </p>
+            <p className="text-sm leading-relaxed text-[#A7A7A7]">
+              Uncommissioned creative directions exploring scent, wearable
+              architecture, liquid formulation, and spatial product cinema.
+            </p>
           </div>
         </div>
 
@@ -119,27 +104,13 @@ export function WorkGallerySection({ onInquireWork }: WorkGallerySectionProps) {
         <div className="space-y-24 md:space-y-32">
           {/* 01 — Full-Width Horizontal Panel */}
           {WORK_PROJECTS[0] && (
-            <div className="relative">
-              <div className="pointer-events-none absolute -top-3 left-10 z-30 hidden sm:block">
-                <DisruptorCat
-                  variant="sitting"
-                  size={74}
-                  interactive={false}
-                />
-              </div>
-              <WorkProjectRow
-                work={WORK_PROJECTS[0]}
-                hovered={hoveredSlug === WORK_PROJECTS[0].slug}
-                onHover={setHoveredSlug}
-                onSelect={setActiveWork}
-                variant="full"
-                storyNote={
-                  hoveredSlug === WORK_PROJECTS[0].slug
-                    ? "DISRUPTOR DISTURBED THE MERCURY SURFACE"
-                    : "DIRECTOR REVIEWING // SPECULATIVE STUDY"
-                }
-              />
-            </div>
+            <WorkProjectRow
+              work={WORK_PROJECTS[0]}
+              hovered={hoveredSlug === WORK_PROJECTS[0].slug}
+              onHover={setHoveredSlug}
+              onSelect={setActiveWork}
+              variant="full"
+            />
           )}
 
           {/* 02 & 03 — Asymmetric Staggered Composition */}
@@ -223,7 +194,6 @@ interface WorkProjectRowProps {
   onHover: (slug: string | null) => void;
   onSelect: (work: WorkItem) => void;
   variant: "full" | "portrait";
-  storyNote?: string;
 }
 
 function WorkProjectRow({
@@ -232,7 +202,6 @@ function WorkProjectRow({
   onHover,
   onSelect,
   variant,
-  storyNote,
 }: WorkProjectRowProps) {
   return (
     <article
@@ -256,11 +225,6 @@ function WorkProjectRow({
           </div>
 
           <div className="flex items-center gap-3">
-            {storyNote && (
-              <span className="hidden lg:inline-block font-mono text-[9px] uppercase tracking-[0.2em] text-[#D99B52]">
-                {storyNote}
-              </span>
-            )}
             <span className="border border-[#353535] bg-[#0A0A0A] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[#EAE8E3]">
               {work.statusLabel}
             </span>

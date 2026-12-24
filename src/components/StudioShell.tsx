@@ -6,7 +6,6 @@ import { CustomCursor } from "./CustomCursor";
 import { GrainOverlay } from "./GrainOverlay";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./hero/HeroSection";
-import { CharactersIntroSection } from "./sections/CharactersIntroSection";
 import { ManifestoSection } from "./sections/ManifestoSection";
 import { WorkGallerySection } from "./sections/WorkGallerySection";
 import { ServicesSection } from "./sections/ServicesSection";
@@ -15,7 +14,6 @@ import { ProcessSection } from "./sections/ProcessSection";
 import { StudioIdentitySection } from "./sections/StudioIdentitySection";
 import { InquirySection } from "./sections/InquirySection";
 import { Footer } from "./Footer";
-import { CharacterEdgeObserver } from "./characters/CharacterEdgeObserver";
 
 export function StudioShell() {
   const [selectedService, setSelectedService] = useState<string>(
@@ -50,10 +48,8 @@ export function StudioShell() {
       <CustomCursor />
       <GrainOverlay />
       <Navbar />
-      <CharacterEdgeObserver />
       <main>
         <HeroSection />
-        <CharactersIntroSection />
         <ManifestoSection />
         <WorkGallerySection onInquireWork={handleInquireWork} />
         <ServicesSection onSelectService={handleSelectService} />

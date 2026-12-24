@@ -18,7 +18,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "64px 72px",
           backgroundImage:
-            "radial-gradient(circle at 80% 35%, rgba(20, 26, 49, 0.72), transparent 55%), radial-gradient(circle at 20% 80%, rgba(58, 43, 76, 0.45), transparent 50%)",
+            "radial-gradient(circle at 80% 35%, rgba(234, 232, 227, 0.08), transparent 55%), radial-gradient(circle at 20% 80%, rgba(167, 167, 167, 0.05), transparent 50%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>AI UGC · CINEMATIC PRODUCT FILMS · EXPERIMENTAL CAMPAIGNS</span>
-          <span style={{ color: "#D99B52" }}>THE DIRECTOR × THE DISRUPTOR</span>
+          <span style={{ color: "#EAE8E3" }}>CREATIVITY WITHOUT CONVENTION</span>
         </div>
       </div>
     ),

@@ -10,7 +10,6 @@ import {
   validateContactPayload,
   type ContactValidationErrors,
 } from "@/lib/validation";
-import { CharacterSceneFrame } from "@/components/characters/StudioCharacters";
 
 const InquiryArchitectureScene = dynamic(
   () =>
@@ -187,30 +186,8 @@ export function InquirySection({
               </div>
             </div>
 
-            <div className="mt-10 border border-[#171717] bg-[#0A0A0A]/85 p-4">
-              <div className="flex items-center gap-5">
-                <div className="w-24 shrink-0 overflow-hidden border border-[#171717]">
-                  <CharacterSceneFrame
-                    src="/characters/scene-desk.jpg"
-                    alt="The Director and The Disruptor working together at the studio desk"
-                    aspectClass="aspect-[4/5]"
-                    vignette={false}
-                  />
-                </div>
-                <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#D99B52]">
-                    CONTROL × CHAOS // INBOX OPEN
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A7A7A7]">
-                    Send your brief. The Director reviews every detail; The
-                    Disruptor immediately looks for a rule to bend.
-                  </p>
-                </div>
-              </div>
-            </div>
-
             {/* Configured Direct Channels Only (Never Fabricated) */}
-            <div className="mt-8 border-t border-[#171717] pt-8">
+            <div className="mt-14 border-t border-[#171717] pt-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A7A7A7]">
                 DIRECT CHANNELS
               </p>

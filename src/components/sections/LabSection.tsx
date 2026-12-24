@@ -3,13 +3,8 @@
 import dynamic from "next/dynamic";
 import { useState, type PointerEvent } from "react";
 import { LAB_EXPERIMENTS, type LabExperiment } from "@/data/studio";
-import { CHARACTER_DIALOGUES } from "@/data/characters";
 import { useCanRender3D } from "@/lib/webgl";
 import type { MaterialPreset } from "@/scenes/LabPlaygroundScene";
-import {
-  DirectorFigure,
-  DisruptorCat,
-} from "@/components/characters/StudioCharacters";
 
 function LabFallbackStage({ title }: { title: string }) {
   return (
@@ -129,23 +124,10 @@ export function LabSection() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-4 border border-[#3A2B4C]/65 bg-[#0A0A0A] px-4 py-2.5">
-            {activeExpId === "materials" ? (
-              <DirectorFigure height={62} interactive={false} />
-            ) : (
-              <DisruptorCat variant="perched" size={78} interactive={false} />
-            )}
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#D99B52]">
-                {activeExpId === "materials"
-                  ? "DIRECTOR INSPECTING"
-                  : "DISRUPTOR EXPERIMENTING"}
-              </p>
-              <p className="mt-0.5 text-xs text-[#EAE8E3]/85">
-                {CHARACTER_DIALOGUES.labReactions[activeExpId]}
-              </p>
-            </div>
-          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#A7A7A7]">
+            Real-time GLSL shaders, procedural geometry, liquid metal dynamics,
+            and kinetic typography experiments engineered inside the studio.
+          </p>
         </div>
 
         {/* Instrument Tabs */}

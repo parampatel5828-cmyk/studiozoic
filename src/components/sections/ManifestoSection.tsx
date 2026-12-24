@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MANIFESTO_COPY } from "@/data/studio";
 import { useCanRender3D } from "@/lib/webgl";
-import { CharacterSceneFrame } from "@/components/characters/StudioCharacters";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -207,26 +206,6 @@ export function ManifestoSection() {
           </div>
 
           <div className="flex flex-col justify-between lg:col-span-5 lg:col-start-8">
-            <div className="mb-8 flex items-center gap-5 border border-[#171717] bg-[#0A0A0A]/85 p-4">
-              <div className="w-24 shrink-0 overflow-hidden border border-[#171717]">
-                <CharacterSceneFrame
-                  src="/characters/scene-car.jpg"
-                  alt="The Director and The Disruptor observing from a shadowed vehicle"
-                  aspectClass="aspect-[4/5]"
-                  vignette={false}
-                />
-              </div>
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#D99B52]">
-                  DUO OBSERVATION // MANIFESTO
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#A7A7A7]">
-                  &ldquo;If it feels safe, The Disruptor deletes it. If it feels
-                  sloppy, The Director refuses to ship it.&rdquo;
-                </p>
-              </div>
-            </div>
-
             <p className="font-display text-3xl font-bold leading-tight tracking-tight text-[#EAE8E3] uppercase md:text-4xl">
               {MANIFESTO_COPY.closingLine}
             </p>
