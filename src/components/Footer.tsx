@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { StudioEmblem } from "./StudioEmblem";
+import { FooterContactAccess, InstagramIcon } from "./ContactChannels";
 
 export function Footer() {
   return (
@@ -27,67 +28,53 @@ export function Footer() {
             aria-label="Footer navigation"
             className="grid grid-cols-2 gap-x-10 gap-y-5 sm:flex sm:flex-wrap sm:items-center sm:gap-9"
           >
-            {siteConfig.contact.instagramUrl ? (
-              <a
-                href={siteConfig.contact.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
-              >
-                <span>Instagram</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <span
-                title="Instagram channel managed via studio configuration"
-                className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7]/45"
-              >
-                Instagram (Pending)
-              </span>
-            )}
+            <a
+              href={siteConfig.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
+            >
+              <InstagramIcon className="h-3.5 w-3.5" />
+              <span>Instagram</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
 
-            {siteConfig.contact.email ? (
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
-              >
-                <span>Email</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <a
-                href="#contact"
-                className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
-              >
-                Email Inquiry
-              </a>
-            )}
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
+            >
+              <span>Email</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
 
             <a
               href="#work"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
+              className="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
             >
               Work
             </a>
 
             <a
               href="#services"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
+              className="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
             >
               Services
             </a>
 
             <a
               href="#contact"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
+              className="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#A7A7A7] transition-colors hover:text-[#EAE8E3]"
             >
               Contact
             </a>
           </nav>
         </div>
 
+        {/* Official Email, Founder/Co-Founder Phone Access & Instagram */}
+        <FooterContactAccess />
+
         <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7A7A7]/70">
+          <p className="font-mono text-[10px] tracking-[0.18em] text-[#A7A7A7]/80">
             {siteConfig.copyright}
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7A7A7]/60">

@@ -8,6 +8,7 @@ import { IDENTITY_COPY } from "@/data/studio";
 import { siteConfig } from "@/config/site";
 import { useCanRender3D } from "@/lib/webgl";
 import { StudioEmblem } from "@/components/StudioEmblem";
+import { LeadershipMinimalList } from "@/components/ContactChannels";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -128,6 +129,8 @@ export function StudioIdentitySection() {
                 {statement}
               </p>
             ))}
+
+            <LeadershipMinimalList />
           </div>
         </div>
 

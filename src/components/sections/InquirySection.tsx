@@ -3,13 +3,13 @@
 import dynamic from "next/dynamic";
 import { useState, type FormEvent } from "react";
 import { AlertCircle, ArrowUpRight, Check } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { BUDGET_OPTIONS, SERVICE_OPTIONS } from "@/data/studio";
 import { useCanRender3D } from "@/lib/webgl";
 import {
   validateContactPayload,
   type ContactValidationErrors,
 } from "@/lib/validation";
+import { DirectChannelsPanel } from "@/components/ContactChannels";
 
 const InquiryArchitectureScene = dynamic(
   () =>
@@ -136,9 +136,6 @@ export function InquirySection({
     }
   };
 
-  const hasDirectEmail = Boolean(siteConfig.contact.email);
-  const hasInstagram = Boolean(siteConfig.contact.instagramUrl);
-
   return (
     <section
       id="contact"
@@ -186,56 +183,7 @@ export function InquirySection({
               </div>
             </div>
 
-            {/* Configured Direct Channels Only (Never Fabricated) */}
-            <div className="mt-14 border-t border-[#171717] pt-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A7A7A7]">
-                DIRECT CHANNELS
-              </p>
-
-              {hasDirectEmail || hasInstagram ? (
-                <div className="mt-4 space-y-4">
-                  {siteConfig.contact.email && (
-                    <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A7A7A7]/70">
-                        EMAIL
-                      </span>
-                      <a
-                        href={`mailto:${siteConfig.contact.email}`}
-                        className="mt-1 inline-flex items-center gap-2 text-base text-[#EAE8E3] transition-colors hover:text-[#A7A7A7]"
-                      >
-                        <span>{siteConfig.contact.email}</span>
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    </div>
-                  )}
-
-                  {siteConfig.contact.instagramUrl && (
-                    <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A7A7A7]/70">
-                        INSTAGRAM
-                      </span>
-                      <a
-                        href={siteConfig.contact.instagramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 inline-flex items-center gap-2 text-base text-[#EAE8E3] transition-colors hover:text-[#A7A7A7]"
-                      >
-                        <span>
-                          {siteConfig.contact.instagramHandle || "Instagram"}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#A7A7A7]">
-                  Direct email and social links are managed through central
-                  studio configuration. Submit your brief here to initiate a
-                  project conversation.
-                </p>
-              )}
-            </div>
+            <DirectChannelsPanel />
           </div>
 
           {/* Right Inquiry Console */}

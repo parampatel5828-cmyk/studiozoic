@@ -1,3 +1,10 @@
+export interface LeadershipMember {
+  readonly name: string;
+  readonly role: string;
+  readonly phone: string;
+  readonly phoneHref: string;
+}
+
 export interface SiteConfig {
   readonly name: string;
   readonly title: string;
@@ -10,10 +17,11 @@ export interface SiteConfig {
   readonly description: string;
   readonly url: string;
   readonly contact: {
-    readonly email: string | null;
-    readonly instagramUrl: string | null;
-    readonly instagramHandle: string | null;
+    readonly email: string;
+    readonly instagramUrl: string;
+    readonly instagramHandle: string;
   };
+  readonly leadership: ReadonlyArray<LeadershipMember>;
   readonly nav: ReadonlyArray<{
     readonly id: string;
     readonly label: string;
@@ -53,15 +61,35 @@ export const siteConfig: SiteConfig = {
     "An independent AI-powered creative studio creating unconventional visual advertising, cinematic product films, and next-generation creative experiences.",
   url: resolveSiteUrl(),
   contact: {
-    email: cleanEnvValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-    instagramUrl: cleanEnvValue(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
-    instagramHandle: cleanEnvValue(process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE),
+    email:
+      cleanEnvValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ??
+      "studiozoic.in@gmail.com",
+    instagramUrl:
+      cleanEnvValue(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://www.instagram.com/studiozoic.in?knvt=MTlxdnA1Z2I0Yngxcw==",
+    instagramHandle:
+      cleanEnvValue(process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE) ??
+      "@studiozoic.in",
   },
+  leadership: [
+    {
+      name: "Parveen",
+      role: "Founder",
+      phone: "+91 93262 54235",
+      phoneHref: "tel:+919326254235",
+    },
+    {
+      name: "Param",
+      role: "Co-Founder",
+      phone: "+91 8849072388",
+      phoneHref: "tel:+918849072388",
+    },
+  ],
   nav: [
     { id: "work", label: "WORK", href: "#work" },
     { id: "services", label: "SERVICES", href: "#services" },
     { id: "studio", label: "STUDIO", href: "#studio" },
     { id: "contact", label: "CONTACT", href: "#contact" },
   ],
-  copyright: "© 2026 STUDIOZOIC. ALL RIGHTS RESERVED.",
+  copyright: "© 2026 Studiozoic. All rights reserved.",
 };
